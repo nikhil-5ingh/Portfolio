@@ -1,0 +1,1937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moneyvesta - Portfolio Management Advisory</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Variables */
+        :root {
+            --color-dark-bg: #0F141E; /* Primary dark background */
+            --color-hero-bg: #1A2230; /* Dark blue/grey for hero */
+            --color-accent-gold: #FFC300; /* Gold for highlights */
+            --color-text-light: #E0E0E0;
+            --color-header-height: 70px;
+        }
+
+        /* Global Reset & Body */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--color-dark-bg);
+            color: var(--color-text-light);
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ==================================== */
+        /* Header & Navigation Styling          */
+        /* ==================================== */
+        .header {
+            background-color: var(--color-dark-bg);
+            height: var(--color-header-height);
+            display: flex;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-text-light);
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+        }
+        .logo span {
+            color: var(--color-accent-gold);
+            margin-left: 5px;
+            font-size: 0.8rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 400;
+        }
+        
+        .main-nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+        .main-nav a {
+            font-size: 0.95rem;
+            color: var(--color-text-light);
+            transition: color 0.3s;
+        }
+        .main-nav a:hover {
+            color: var(--color-accent-gold);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        .auth-buttons .login-btn {
+            font-size: 0.95rem;
+            color: var(--color-accent-gold);
+            font-weight: 600;
+            transition: opacity 0.3s;
+        }
+        .auth-buttons .login-btn:hover {
+            opacity: 0.8;
+        }
+        .auth-buttons .start-investing-btn {
+            background-color: var(--color-accent-gold);
+            color: var(--color-dark-bg);
+            padding: 8px 20px;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        .auth-buttons .start-investing-btn:hover {
+            background-color: #FFD700;
+        }
+
+        /* ==================================== */
+        /* Hero Section Styling                 */
+        /* ==================================== */
+/* ==================================== */
+/* Hero Section Styling (Consolidated & Corrected) */
+/* ==================================== */
+.hero-section {
+    background-color: var(--color-hero-bg);
+    /* Creates a dark overlay (0.85 opacity) on top of the image for contrast */
+    background-image: linear-gradient(rgba(15, 20, 30, 0.85), rgba(15, 20, 30, 0.85)), 
+                      url('stock2.jpg'); 
+    background-size: cover;
+    background-position: center  top;
+    
+    /* Ensure the content is centered vertically */
+    display: flex;
+    align-items: center;
+
+    /* Set vertical spacing and minimum height */
+    padding: 120px 0;
+    min-height: 500px;
+}
+
+/* Retaining existing hero-content styles for reference */
+.hero-content {
+    max-width: 800px;
+    text-align: left;
+}
+
+.hero-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero-content .highlight {
+    color: var(--color-accent-gold);
+}
+
+.hero-content p {
+    font-size: 1.1rem;
+    color: var(--color-text-muted);
+    margin-bottom: 30px;
+}
+
+.hero-cta {
+    background-color: var(--color-accent-gold);
+    color: var(--color-dark-bg);
+    padding: 12px 30px;
+    border-radius: 6px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    transition: background-color 0.3s;
+    display: inline-block;
+}
+.hero-cta:hover {
+    background-color: #FFD700;
+}
+
+
+
+        /* ==================================== */
+        /* Mobile/Tablet Responsiveness         */
+        /* ==================================== */
+        @media (max-width: 900px) {
+            .main-nav ul {
+                display: none; /* Hide main nav on smaller screens for simplicity */
+            }
+            .nav-content {
+                justify-content: space-around;
+            }
+            .hero-section {
+                padding: 80px 0;
+            }
+            .hero-content {
+                text-align: center;
+                margin: 0 auto;
+            }
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            .hero-content p {
+                font-size: 1rem;
+            }
+        }
+        @media (max-width: 600px) {
+            .logo {
+                font-size: 1.3rem;
+            }
+            .auth-buttons {
+                gap: 8px;
+            }
+            .auth-buttons .start-investing-btn {
+                padding: 6px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container nav-content">
+            <div class="logo">
+                MONEYVESTA <span>WEALTH MANAGEMENT</span>
+            </div>
+            
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#whyus">Why Us</a></li>
+                    <li><a href="#blog">Blog</a></li>
+                    <li><a href="#contact">Contact Us</a></li>
+                </ul>
+            </nav>
+
+            <div class="auth-buttons">
+                <a href="#Signup" class="hero-cta">Signup</a>
+                <a href="#login" class="hero-cta">Login</a>
+            
+            </div>
+        </div>
+    </header>
+
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Portfolio Management Advisory for Professionals Who Want <span class="highlight">Discipline, Direction & Deep Research</span> For Their Wealth</h1>
+                <p>Mutual funds, stocks, and asset allocation unified into an institutional-style portfolio management built for long-term clarity and confidence.</p>
+                <a href="#start" class="hero-cta">START INVESTING</a>
+            </div>
+        </div>
+    </section>
+    
+    </body>
+</html>
+
+
+
+    <title>Moneyvesta Portfolio Sections - Radial Layout</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Reset and Global Styles */
+        :root {
+            --color-dark-bg: #0F141E;
+            --color-card-bg: #1A2230;
+            --color-accent-gold: #FFC300;
+            --color-text-light: #E0E0E0;
+            --color-text-muted: #A0A0A0;
+            --max-width: 1200px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--color-dark-bg);
+            color: var(--color-text-light);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 80px 20px; /* Increased padding for more space */
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--color-text-light);
+            text-align: center;
+        }
+        
+        h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--color-accent-gold);
+            margin-bottom: 10px;
+        }
+
+        p.subtitle {
+            font-size: 1.1rem;
+            color: var(--color-text-muted);
+            text-align: center;
+            margin-bottom: 50px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* --- Section Divider --- */
+        .section-separator {
+            border: 0;
+            height: 1px;
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0), var(--color-accent-gold), rgba(255, 255, 255, 0));
+            margin: 80px auto;
+            width: 80%;
+        }
+
+        /* ==================================== */
+        /* 1. WHO THIS IS FOR Section Styling   */
+        /* ==================================== */
+
+        #who-this-is-for .grid-layout {
+            display: grid;
+            grid-template-columns: 1fr 2fr; /* 1/3 text, 2/3 cards on desktop */
+            gap: 40px;
+            align-items: flex-start;
+        }
+
+        #who-this-is-for .intro-content {
+            padding: 20px 0;
+            position: sticky;
+            top: 40px; /* For a slightly persistent intro on scroll */
+        }
+        
+        #who-this-is-for .intro-content h2 {
+            text-align: left;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: var(--color-accent-gold);
+        }
+        
+        #who-this-is-for .intro-content p {
+            font-size: 1.1rem;
+            color: var(--color-text-muted);
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        #who-this-is-for .audience-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .audience-card {
+            background-color: var(--color-card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            border-left: 4px solid var(--color-accent-gold);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .audience-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 195, 0, 0.1);
+        }
+        
+        .audience-card h4 {
+            font-size: 1.25rem;
+            margin-bottom: 5px;
+            color: var(--color-text-light);
+            font-weight: 600;
+        }
+
+        .audience-card p {
+            color: var(--color-text-muted);
+            font-size: 0.95rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--color-accent-gold);
+            color: var(--color-dark-bg);
+            padding: 12px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-top: 40px;
+            transition: background-color 0.3s;
+        }
+
+        .cta-button:hover {
+            background-color: #FFD700;
+        }
+
+
+        /* ==================================== */
+        /* 2. PORTFOLIO Section Styling (UPDATED FOR RADIAL LAYOUT) */
+        /* ==================================== */
+        
+        #portfolio-management {
+            text-align: center;
+        }
+
+        #portfolio-management .content-wrapper {
+            display: flex;
+            flex-direction: column; /* Stack on smaller screens */
+            align-items: center;
+            gap: 60px;
+            max-width: var(--max-width);
+            margin: 0 auto;
+        }
+        
+        #portfolio-management .text-column {
+            text-align: left;
+            flex: 1;
+            max-width: 600px; /* Limit text width */
+        }
+        
+        #portfolio-management .text-column h2 {
+            text-align: left;
+            font-size: 2.8rem;
+            color: var(--color-accent-gold);
+            margin-bottom: 20px;
+        }
+        
+        #portfolio-management .text-column p {
+            font-size: 1.15rem;
+            color: var(--color-text-muted);
+            margin-bottom: 20px;
+        }
+
+        /* Radial Diagram Container */
+        .radial-diagram-wrapper {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            min-height: 400px; /* Ensure space for diagram */
+            width: 100%;
+            max-width: 600px; /* Control max size of the diagram */
+            aspect-ratio: 1 / 1; /* Keep it circular */
+            margin-top: 40px;
+        }
+
+        .central-node {
+            width: 180px;
+            height: 180px;
+            background-color: var(--color-card-bg); /* Darker background for central node */
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.3);
+            border: 2px solid var(--color-accent-gold);
+        }
+
+        .central-node h4 {
+            font-size: 1.4rem;
+            color: var(--color-text-light);
+            font-weight: 700;
+            text-align: center;
+            line-height: 1.3;
+        }
+        .central-node small {
+            font-size: 0.8rem;
+            color: var(--color-text-muted);
+            display: block;
+        }
+
+        .radial-nodes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .asset-radial-card {
+            background-color: var(--color-card-bg);
+            border: 1px solid rgba(255, 195, 0, 0.3);
+            border-radius: 8px;
+            padding: 10px 15px;
+            text-align: center;
+            position: absolute;
+            transform: translate(-50%, -50%); /* Center based on its own size */
+            white-space: nowrap; /* Prevent text wrapping */
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--color-text-light);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s, border-color 0.3s;
+            min-width: 120px;
+            line-height: 1.2;
+        }
+
+        .asset-radial-card:hover {
+            transform: translate(-50%, -50%) scale(1.05);
+            box-shadow: 0 8px 20px rgba(255, 195, 0, 0.15);
+            background-color: #212c3b;
+            border-color: var(--color-accent-gold);
+        }
+
+        /* Positioning the radial cards - using specific angles */
+        .asset-radial-card:nth-child(1) { top: 10%; left: 50%; } /* Mutual Funds */
+        .asset-radial-card:nth-child(2) { top: 20%; left: 80%; } /* Stocks */
+        .asset-radial-card:nth-child(3) { top: 50%; left: 95%; } /* ESOPs */
+        .asset-radial-card:nth-child(4) { top: 80%; left: 80%; } /* Fixed Income */
+        .asset-radial-card:nth-child(5) { top: 90%; left: 50%; } /* Retirement Assets */
+        .asset-radial-card:nth-child(6) { top: 80%; left: 20%; } /* Liquidity Buffers */
+        .asset-radial-card:nth-child(7) { top: 50%; left: 5%; } /* Tax Saving */
+        .asset-radial-card:nth-child(8) { top: 20%; left: 20%; } /* Insurance */
+        
+        /* Connecting lines - subtle effect */
+        .radial-diagram-wrapper::before,
+        .radial-diagram-wrapper::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border: 1px dashed rgba(255, 195, 0, 0.1); /* Subtle dashed border */
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 5;
+        }
+        .radial-diagram-wrapper::before {
+            width: 70%;
+            height: 70%;
+        }
+        .radial-diagram-wrapper::after {
+            width: 95%;
+            height: 95%;
+        }
+
+
+        /* ==================================== */
+        /* Responsive Design (Media Queries)    */
+        /* ==================================== */
+
+        @media (min-width: 769px) {
+             #portfolio-management .content-wrapper {
+                flex-direction: row; /* Side-by-side on larger screens */
+                text-align: left;
+                align-items: flex-start;
+             }
+             #portfolio-management .text-column {
+                 padding-right: 40px; /* Space between text and diagram */
+             }
+        }
+
+        @media (max-width: 1024px) {
+            /* Adjust font sizes */
+            h2 { font-size: 2.2rem; }
+            #portfolio-management .text-column h2 { font-size: 2.4rem; }
+            p.subtitle { font-size: 1rem; }
+            #portfolio-management .text-column p { font-size: 1.05rem; }
+
+            .central-node {
+                width: 160px;
+                height: 160px;
+            }
+            .central-node h4 { font-size: 1.2rem; }
+            .central-node small { font-size: 0.75rem; }
+            .asset-radial-card {
+                font-size: 0.9rem;
+                padding: 8px 12px;
+                min-width: 100px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            /* Stack the 'WHO THIS IS FOR' layout */
+            #who-this-is-for .grid-layout {
+                grid-template-columns: 1fr;
+            }
+
+            #who-this-is-for .intro-content {
+                position: static; /* Remove sticky on mobile */
+                padding: 0;
+            }
+
+            #who-this-is-for .intro-content h2,
+            #who-this-is-for .intro-content p {
+                text-align: center;
+            }
+
+            /* General font size adjustments */
+            h2 { font-size: 2rem; }
+            p.subtitle { font-size: 1rem; }
+            #portfolio-management .text-column h2 { font-size: 2rem; }
+
+            .audience-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+
+            /* Portfolio Management specific adjustments */
+            #portfolio-management .content-wrapper {
+                flex-direction: column;
+                gap: 40px;
+            }
+            #portfolio-management .text-column {
+                text-align: center;
+                max-width: none;
+                padding: 0;
+            }
+            #portfolio-management .text-column h2 {
+                text-align: center;
+            }
+
+            .radial-diagram-wrapper {
+                min-height: 350px;
+                max-width: 450px;
+                margin-top: 20px;
+            }
+            .central-node {
+                width: 140px;
+                height: 140px;
+            }
+            .central-node h4 { font-size: 1.1rem; }
+            .central-node small { font-size: 0.7rem; }
+            .asset-radial-card {
+                font-size: 0.85rem;
+                padding: 7px 10px;
+                min-width: 90px;
+            }
+            /* Adjust positions for smaller screens to prevent overlap */
+            .asset-radial-card:nth-child(1) { top: 8%; left: 50%; } 
+            .asset-radial-card:nth-child(2) { top: 18%; left: 82%; } 
+            .asset-radial-card:nth-child(3) { top: 48%; left: 98%; } 
+            .asset-radial-card:nth-child(4) { top: 82%; left: 82%; } 
+            .asset-radial-card:nth-child(5) { top: 92%; left: 50%; } 
+            .asset-radial-card:nth-child(6) { top: 82%; left: 18%; } 
+            .asset-radial-card:nth-child(7) { top: 48%; left: 2%; } 
+            .asset-radial-card:nth-child(8) { top: 18%; left: 18%; } 
+
+        }
+
+        @media (max-width: 480px) {
+            .radial-diagram-wrapper {
+                min-height: 300px;
+                max-width: 380px;
+            }
+            .central-node {
+                width: 120px;
+                height: 120px;
+            }
+            .central-node h4 { font-size: 1rem; }
+            .central-node small { font-size: 0.65rem; }
+            .asset-radial-card {
+                font-size: 0.8rem;
+                padding: 6px 8px;
+                min-width: 80px;
+            }
+            /* Further adjust positions for very small screens */
+            .asset-radial-card:nth-child(1) { top: 6%; left: 50%; } 
+            .asset-radial-card:nth-child(2) { top: 16%; left: 85%; } 
+            .asset-radial-card:nth-child(3) { top: 46%; left: 100%; } /* Can push slightly out */
+            .asset-radial-card:nth-child(4) { top: 84%; left: 85%; } 
+            .asset-radial-card:nth-child(5) { top: 94%; left: 50%; } 
+            .asset-radial-card:nth-child(6) { top: 84%; left: 15%; } 
+            .asset-radial-card:nth-child(7) { top: 46%; left: 0%; } /* Can push slightly out */
+            .asset-radial-card:nth-child(8) { top: 16%; left: 15%; } 
+
+            .audience-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<>
+
+    <section id="who-this-is-for" class="container">
+        
+        <div class="grid-layout">
+            
+            <div class="intro-content">
+                <h2>WHO THIS IS FOR</h2>
+                <p>Built For Professionals With Growing Portfolios and Growing Complexity.</p>
+                <p>If your wealth has grown but the structure has not, our portfolio management advisory service gives you the **discipline to scale** and the **clarity to succeed**.</p>
+                <a href="#" class="cta-button">Speak to an Advisor Who Understands You</a>
+            </div>
+
+            <div class="audience-grid">
+                <div class="audience-card">
+                    <h4>Senior Tech & Consulting</h4>
+                    <p>Time-poor, research-first professionals who need strategic oversight for their wealth.</p>
+                </div>
+                <div class="audience-card">
+                    <h4>BFSI & Product Leaders</h4>
+                    <p>Complex compensation, bonuses, and handling of vested ESOPs require expert structuring.</p>
+                </div>
+                <div class="audience-card">
+                    <h4>Founders & Entrepreneurs</h4>
+                    <p>Managing business-linked cash flows, pre-IPO equity, and liquidity events with precision.</p>
+                </div>
+                <div class="audience-card">
+                    <h4>CXOs / Multi-Income</h4>
+                    <p>Professionals managing multiple accounts and diverse income streams who need complete consolidation.</p>
+                </div>
+                <div class="audience-card">
+                    <h4>NRIs with India Assets</h4>
+                    <p>Navigating complex jurisdictions, taxation rules, and repatriation of funds efficiently.</p>
+                </div>
+                <div class="audience-card">
+                    <h4>Families / ESOP Holders</h4>
+                    <p>Those with a mix of Mutual Funds, stocks, and ESOPs who need a unified, long-term blueprint.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    
+    <hr class="section-separator">
+
+    <section id="portfolio-management" class="container">
+        
+        <div class="content-wrapper">
+            <div class="text-column">
+                <p style="text-transform: uppercase; font-size: 0.9rem; letter-spacing: 1px; color: var(--color-text-muted); margin-bottom: 5px;">Your Portfolio Management</p>
+                <h2>One Integrated Portfolio. Every Moving Piece in Sync.</h2>
+                <p>Your mutual funds, stocks, ESOPs, fixed income, and retirement assets should not pull in different directions. We translate them into one deliberate system so that every decision reinforces your long-term plan.</p>
+            </div>
+
+            <div class="radial-diagram-wrapper">
+                <div class="central-node">
+                    <h4>One Integrated Portfolio</h4>
+                    <small>Moneyvesta Wealth Management</small>
+                </div>
+                <div class="radial-nodes">
+                    <div class="asset-radial-card">Mutual Funds</div>
+                    <div class="asset-radial-card">Stocks</div>
+                    <div class="asset-radial-card">ESOPs</div>
+                    <div class="asset-radial-card">Fixed Income</div>
+                    <div class="asset-radial-card">Retirement Assets</div>
+                    <div class="asset-radial-card">Liquidity Buffers</div>
+                    <div class="asset-radial-card">Tax Saving</div>
+                    <div class="asset-radial-card">Insurance</div> 
+                    </div>
+            </div>
+        </div>
+
+    </section>
+
+<style>
+        /* Basic Reset and Font Imports */
+        :root {
+            --primary-color: #2e2e2e;
+            --secondary-color: #6a6a6a;
+            --background-color: #fcfbf8; /* Light cream/off-white */
+            --right-column-bg: #f5f3ef; /* Slightly darker cream for the right column */
+            --accent-color: #b8860b; /* Goldenrod/Yellow-brown for dot/line */
+            --line-color: #e0e0e0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--primary-color);
+            background-color: var(--background-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        /* Page Layout */
+        .page-container {
+            padding: 50px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .content-wrapper {
+            display: flex;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        /* --- Left Column Styling --- */
+        .left-column {
+            flex: 1;
+            padding: 60px;
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 3.5rem; /* Larger font size for main heading */
+            line-height: 1.1;
+            margin-bottom: 25px;
+            max-width: 500px;
+        }
+
+        header h1 strong {
+            /* Style for the bolded text in the H1 */
+            font-weight: 900;
+        }
+
+        .left-column p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            max-width: 550px;
+        }
+
+        .left-column .intro {
+            color: var(--secondary-color);
+            margin-bottom: 40px;
+        }
+
+        /* Pull Quote Styling */
+        .pull-quote {
+            font-style: italic;
+            font-size: 1.1rem;
+            padding: 30px 20px 30px 40px;
+            margin-top: 40px;
+            margin-right: 20px;
+            border-left: 5px solid var(--accent-color); /* The golden vertical line */
+            background-color: var(--background-color);
+            color: var(--primary-color);
+            max-width: 500px;
+        }
+
+        .pull-quote strong {
+            font-style: normal;
+            font-weight: 600;
+        }
+
+        /* --- Right Column Styling (Timeline) --- */
+        .right-column {
+            flex: 1;
+            padding: 60px;
+            background-color: var(--right-column-bg); /* Distinct background color */
+        }
+
+        .right-column .description {
+            font-size: 1.1rem;
+            color: var(--secondary-color);
+            margin-bottom: 50px;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 25px; /* Space for the vertical line */
+        }
+
+        /* Vertical Timeline Line */
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: var(--line-color);
+        }
+
+        .timeline-item {
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .timeline-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -8px; /* Position relative to the vertical line (25px offset - 8px radius) */
+            width: 16px;
+            height: 16px;
+            background-color: var(--accent-color); /* The golden dot color */
+            border-radius: 50%;
+            z-index: 10;
+        }
+
+        .timeline-stage {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--accent-color);
+            padding-left: 20px; /* Space from the dot */
+        }
+
+        .timeline-item h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin: 0 0 10px 0;
+        }
+
+        .timeline-item p {
+            font-size: 1rem;
+            color: var(--secondary-color);
+        }
+
+        /* --- Responsive Adjustments --- */
+        @media (max-width: 992px) {
+            .content-wrapper {
+                flex-direction: column; /* Stacks the columns vertically */
+            }
+
+            .left-column, .right-column {
+                padding: 40px 30px;
+            }
+
+            header h1 {
+                font-size: 2.5rem; /* Smaller font on mobile */
+                max-width: none;
+            }
+
+            .left-column p, .pull-quote {
+                max-width: none;
+            }
+        }
+   
+
+
+
+
+
+        
+
+ 
+        /* ROOT COLORS */
+        :root {
+            --primary-color: #2e2e2e;
+            --secondary-color: #6a6a6a;
+            --background-color: #fcfbf8;
+            --right-column-bg: #f5f3ef;
+            --accent-color: #b8860b;
+            --line-color: #e0e0e0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            background-color: var(--background-color);
+            color: var(--primary-color);
+            line-height: 1.6;
+        }
+
+        /* --- FIRST SECTION LAYOUT --- */
+        .page-container {
+            padding: 50px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .content-wrapper {
+            display: flex;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        /* LEFT COLUMN */
+        .left-column {
+            flex: 1;
+            padding: 60px;
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            max-width: 500px;
+            font-weight: 700;
+        }
+
+        header h1 strong {
+            font-weight: 900;
+        }
+
+        .left-column p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .intro {
+            color: var(--secondary-color);
+            margin-bottom: 40px;
+        }
+
+        /* PULL QUOTE */
+        .pull-quote {
+            font-style: italic;
+            font-size: 1.1rem;
+            padding: 30px 20px 30px 40px;
+            margin-top: 40px;
+            border-left: 5px solid var(--accent-color);
+            background-color: var(--background-color);
+        }
+
+        .pull-quote strong {
+            font-weight: 600;
+        }
+
+        /* RIGHT COLUMN */
+        .right-column {
+            flex: 1;
+            padding: 60px;
+            background-color: var(--right-column-bg);
+        }
+
+        .right-column .description {
+            font-size: 1.15rem;
+            color: var(--secondary-color);
+            margin-bottom: 50px;
+        }
+
+        /* TIMELINE */
+        .timeline {
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--line-color);
+        }
+
+        .timeline-item {
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -8px;
+            width: 16px;
+            height: 16px;
+            background: var(--accent-color);
+            border-radius: 50%;
+            z-index: 10;
+        }
+
+        .timeline-stage {
+            font-weight: 600;
+            color: var(--accent-color);
+            margin-left: 20px;
+            font-size: 0.9rem;
+        }
+
+        .timeline-item h3 {
+            margin: 10px 0;
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .timeline-item p {
+            color: var(--secondary-color);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 992px) {
+            .content-wrapper {
+                flex-direction: column;
+            }
+
+            header h1 {
+                font-size: 2.4rem;
+            }
+        }
+
+        /* --- SECOND SECTION STYLING --- */
+        .section-2 {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        .pre-header {
+            font-size: 0.9em;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #a4916a;
+            margin-bottom: 10px;
+        }
+
+        .section-2 h1 {
+            font-family: "Playfair Display", serif;
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+
+        .section-2 .description {
+            max-width: 600px;
+            color: #555;
+            font-size: 1.1em;
+            margin-bottom: 50px;
+        }
+
+        /* GRID CARDS */
+        .services-grid {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+
+        .service-card {
+            flex: 1;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .card-number {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            border: 1px solid #a4916a;
+            background-color: #f7f1e7;
+            color: #a4916a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: "Playfair Display", serif;
+            margin-bottom: 20px;
+        }
+
+        .service-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .service-card li {
+            margin-bottom: 10px;
+            padding-left: 1.5em;
+            position: relative;
+        }
+
+        .service-card li::before {
+            content: "•";
+            color: #a4916a;
+            position: absolute;
+            left: 0;
+        }
+
+        footer p {
+            font-family: "Playfair Display", serif;
+            font-size: 1.5em;
+            font-weight: 700;
+        }
+
+        @media (max-width: 900px) {
+            .services-grid {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SECTION 1 -->
+    <div class="page-container">
+        <div class="content-wrapper">
+
+            <!-- LEFT -->
+            <div class="left-column">
+                <header>
+                    <h1>Your Portfolio Should Not Be Scattered. <strong>It Should Be Structured.</strong></h1>
+                </header>
+
+                <p class="intro">Most professionals do portfolio management piece by piece.</p>
+
+                <p>A mutual fund from one advisor. A few stocks bought during a rally. ESOPs vesting in the background. EPF and NPS sitting on different portals. Fixed deposits made years ago. Multiple apps and accounts.</p>
+
+                <p>The result is a portfolio filled with funds but lacking direction.</p>
+
+                <p>Everything everywhere. Nothing talks to each other. Nothing works in one direction.</p>
+
+                <blockquote class="pull-quote">
+                    “Moneyvesta’s Portfolio Management Advisory pulls everything together into
+                    <strong>one clear, unified structure</strong>
+                    so your entire portfolio works as a
+                    <strong>coordinated engine</strong>.
+                    Think of it as a personal family office for your wealth.”
+                </blockquote>
+            </div>
+
+            <!-- RIGHT -->
+            <div class="right-column">
+                <p class="description">A clear, unified investment journey designed to bring structure, discipline and long-term direction to your portfolio.</p>
+
+                <div class="timeline">
+
+                    <div class="timeline-item">
+                        <span class="timeline-dot"></span>
+                        <span class="timeline-stage">NOW</span>
+                        <h3>Unify and clean your entire portfolio.</h3>
+                        <p>We bring all your mutual funds, stocks, ESOPs, deposits and scattered accounts into one structured view.</p>
+                    </div>
+                    
+                     <div class="timeline-item">
+                        <span class="timeline-dot"></span>
+                        <span class="timeline-stage">01</span>
+                        <h3>Professional Portfolio Management Built for Clarity, Control & Growth.</h3>
+                        <p>We bring all your mutual funds, stocks, ESOPs, deposits and scattered accounts into one structured view.</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <span class="timeline-dot"></span>
+                        <span class="timeline-stage">1 TO 3 YEARS</span>
+                        <h3>Build a disciplined, institution-style strategy.</h3>
+                        <p>Your portfolio follows a researched allocation across funds and equities.</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <span class="timeline-dot"></span>
+                        <span class="timeline-stage">5+ YEARS</span>
+                        <h3>Grow with long-term clarity & oversight.</h3>
+                        <p>The compounding engine takes over with structured reviews and rebalancing.</p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 2 -->
+    <div class="section-2">
+        <p class="pre-header">WHAT YOU RECEIVE</p>
+
+        <h1>Our Portfolio Management Advisory Service Includes</h1>
+
+        <p class="description">You receive a unified, long-term strategy that brings all your investments together. Everything you need to stay on track.</p>
+
+        <section class="services-grid">
+
+            <div class="service-card">
+                <div class="card-number">01</div>
+                <h2>Visibility & Structure</h2>
+                <ul>
+                    <li>Consolidated view of all holdings</li>
+                    <li>Allocation across mutual funds, stocks, fixed income</li>
+                    <li>Purpose of each asset</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <div class="card-number">02</div>
+                <h2>Risk & Discipline</h2>
+                <ul>
+                    <li>Structured handling of ESOPs</li>
+                    <li>Liquidity & emergency planning</li>
+                    <li>Quarterly reviews & rebalancing</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <div class="card-number">03</div>
+                <h2>Tax & Guidance</h2>
+                <ul>
+                    <li>Tax-aware portfolio design</li>
+                    <li>Ongoing personalised recommendations</li>
+                </ul>
+            </div>
+
+        </section>
+
+        <footer>
+            <p>Your money finally moves in one direction.</p>
+        </footer>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+<title>Portfolio Benefit Section</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom font import for better look */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+        .font-sans {
+            font-family: 'Inter', sans-serif;
+        }
+        .font-serif-headline {
+            /* Using Playfair Display to match the visual feel of the main headline */
+            font-family: 'Playfair Display', serif;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        // Light theme colors
+                        'app-main-bg': '#ffffff', // White background
+                        'app-text': '#1f2937',    // Dark text (Tailwind gray-800)
+                        'app-gold': '#c7a977',    // Accent color (unchanged)
+                        'app-cta-bg': '#f3f4f6',  // Light gray for the CTA footer
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+
+    <div class="max-w-4xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+
+        <!-- Header -->
+        <p class="text-xs uppercase tracking-widest text-app-gold mb-3">
+            BENEFIT
+        </p>
+
+        <h1 class="text-4xl sm:text-5xl font-serif-headline font-bold text-app-text mb-4 leading-tight">
+            A Portfolio You Can Understand and Trust
+        </h1>
+
+        <p class="text-lg text-app-text opacity-80 mb-10">
+            Once your investments are unified:
+        </p>
+
+        <!-- Benefits List -->
+        <ul class="space-y-6 mb-16">
+            <!-- Benefit Item -->
+            <li class="flex items-start">
+                <!-- Custom Checkmark Icon (Inline SVG to match the gold color) -->
+                <svg class="w-6 h-6 mr-3 mt-1 flex-shrink-0 text-app-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <p class="text-xl text-app-text">
+                    You know why each holding exists.
+                </p>
+            </li>
+
+            <li class="flex items-start">
+                <svg class="w-6 h-6 mr-3 mt-1 flex-shrink-0 text-app-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <p class="text-xl text-app-text">
+                    You stop reacting to <strong class="font-bold">short-term noise</strong>.
+                </p>
+            </li>
+
+            <li class="flex items-start">
+                <svg class="w-6 h-6 mr-3 mt-1 flex-shrink-0 text-app-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <p class="text-xl text-app-text">
+                    You feel <strong class="font-bold">confident staying invested</strong>.
+                </p>
+            </li>
+
+            <li class="flex items-start">
+                <svg class="w-6 h-6 mr-3 mt-1 flex-shrink-0 text-app-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <p class="text-xl text-app-text">
+                    You understand your <strong class="font-bold">liquidity</strong> and <strong class="font-bold">long-term buckets</strong>.
+                </p>
+            </li>
+
+            <li class="flex items-start">
+                <svg class="w-6 h-6 mr-3 mt-1 flex-shrink-0 text-app-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <p class="text-xl text-app-text">
+                    You see your wealth moving in <strong class="font-bold">one direction</strong> rather than pulling against itself.
+                </p>
+            </li>
+        </ul>
+
+        <!-- Call to Action / Footer Bar -->
+        <div class="bg-app-cta-bg p-6 sm:p-8 rounded-xl shadow-md flex flex-col sm:flex-row items-center justify-between space-y-4 sm:space-y-0 border border-gray-200">
+            <!-- CTA Text -->
+            <p class="text-lg text-app-text/90">
+                This is where clarity transforms into confidence.
+            </p>
+
+            <!-- CTA Button -->
+            <button class="w-full sm:w-auto px-6 py-3 bg-app-gold text-app-text font-semibold rounded-lg hover:bg-yellow-600 transition duration-300 transform hover:scale-[1.02] shadow-lg whitespace-nowrap">
+                Talk to a SEBI-Registered Advisor
+            </button>
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <title>Moneyvesta Footer</title>
+    <style>
+        /* --- CSS STYLING --- */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f0f0f0; /* Example background for surrounding page */
+        }
+
+        .moneyvesta-footer {
+            background-color: #1a1a1a; /* Dark background color */
+            color: #cccccc; /* Light gray text for contrast */
+            padding: 40px 80px; /* Padding around the whole footer */
+            font-family: Arial, sans-serif;
+            position: relative; /* For the scroll-top button positioning */
+        }
+
+        /* --- Top Section Layout (3 Columns) --- */
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            padding-bottom: 40px;
+            border-bottom: 1px solid #333; /* Separator line */
+            gap: 20px; /* Space between columns */
+        }
+
+        .col {
+            padding: 0 20px;
+        }
+
+        .company-info {
+            flex-basis: 40%; /* Give the company info column more space */
+        }
+
+        .company-links, .support-links {
+            flex-basis: 20%;
+        }
+
+        .moneyvesta-footer h3 {
+            color: #ffffff; /* White color for headings */
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 1.1em;
+        }
+
+        /* Styling for Company Info text */
+        .company-info p {
+            margin: 5px 0;
+            font-size: 0.85em;
+            line-height: 1.4;
+        }
+
+        .logo-text {
+            color: #4CAF50; /* A green color for the logo text */
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 15px !important;
+        }
+
+        /* Styling for Navigation Lists */
+        .moneyvesta-footer ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .moneyvesta-footer li {
+            margin-bottom: 8px;
+        }
+
+        .moneyvesta-footer a {
+            color: #cccccc;
+            text-decoration: none;
+            font-size: 0.9em;
+            transition: color 0.2s;
+        }
+
+        .moneyvesta-footer a:hover {
+            color: #ffffff; /* Lighter color on hover */
+        }
+
+        /* --- Bottom Section Layout (Contact & Apps) --- */
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end; /* Align items to the bottom */
+            padding-top: 30px;
+        }
+
+        .contact-us h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .contact-us p {
+            margin: 5px 0;
+            font-size: 0.9em;
+        }
+        
+        .email {
+            font-weight: bold;
+            margin-top: 15px !important;
+        }
+
+        .social-apps {
+            text-align: right;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 15px; /* Space between app links and social icons */
+        }
+
+        .app-links img {
+            height: 40px; /* Standard height for app store buttons */
+            margin-left: 10px;
+            cursor: pointer;
+            /* Placeholder styling for app store buttons */
+            background-color: #333; 
+            width: 135px; 
+            border-radius: 5px;
+        }
+
+        .social-icons a {
+            /* Placeholder styling for social media icons */
+            display: inline-flex; /* Use flex for easy centering */
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            border: 1px solid #fff;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            text-align: center;
+            margin-left: 10px;
+            font-size: 0.8em;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Scroll Top Button - Basic Styling */
+        .scroll-top-button {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background-color: #4CAF50; /* Green background */
+            color: #fff;
+            width: 30px;
+            height: 30px;
+            text-align: center;
+            line-height: 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* --- Media Query for Mobile Responsiveness --- */
+        @media (max-width: 768px) {
+            .moneyvesta-footer {
+                padding: 30px 20px;
+            }
+            .footer-top {
+                flex-direction: column;
+            }
+            .col {
+                padding: 20px 0;
+                border-bottom: 1px solid #333;
+            }
+            .support-links {
+                border-bottom: none;
+                padding-bottom: 0;
+            }
+            .footer-bottom {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+                padding-top: 20px;
+            }
+            .social-apps {
+                align-items: flex-start;
+                gap: 10px;
+            }
+            .app-links img {
+                margin-left: 0;
+                margin-right: 10px;
+            }
+            .social-icons a {
+                margin-left: 0;
+                margin-right: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+
+<title>Portfolio Management Process - Full Width</title>
+    <style>
+        /* CSS STYLING */
+        
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff; /* Ensure no external margin/padding interferes */
+        }
+
+        /* The main container is now full width */
+        .process-section {
+            font-family: Arial, sans-serif;
+            padding: 50px 80px; /* Increased side padding for better full-width readability */
+            /* REMOVED: max-width and margin: 0 auto; to allow full width */
+            background-color: #ffffff; 
+        }
+
+        /* Top introductory text styling */
+        .process-section > p {
+            text-align: center;
+            font-size: 1.1em;
+            margin-bottom: 40px;
+            color: #333;
+        }
+
+        .process-section strong {
+            font-weight: 700;
+        }
+
+        /* Styling for each step box */
+        .process-step {
+            display: flex;
+            align-items: flex-start;
+            background-color: #fcf8f3; /* Light, creamy background for the box */
+            border: 1px solid #f0e9e1; /* Subtle border */
+            border-radius: 8px;
+            padding: 20px 25px;
+            margin-bottom: 20px; /* Space between steps */
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); /* Soft shadow for lift */
+        }
+
+        /* Styling for the large number badge */
+        .step-number {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-width: 30px; 
+            height: 30px; 
+            border-radius: 50%; 
+            background-color: #e6a74b; 
+            color: white;
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-right: 20px; 
+            flex-shrink: 0; 
+        }
+
+        /* Styling for the content area of the step */
+        .step-content {
+            flex-grow: 1;
+        }
+
+        .step-content h4 {
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #333;
+            margin-top: 0;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        .step-content p {
+            font-size: 0.95em;
+            color: #555;
+            margin: 0;
+            line-height: 1.5;
+        }
+        
+        /* Responsive adjustments for smaller screens */
+        @media (max-width: 1024px) {
+             .process-section {
+                padding: 50px 40px; /* Reduce side padding for medium screens */
+            }
+        }
+
+        @media (max-width: 600px) {
+            .process-section {
+                padding: 30px 15px; /* Reduce side padding for mobile */
+            }
+            .process-step {
+                padding: 15px;
+            }
+            .step-number {
+                min-width: 25px;
+                height: 25px;
+                font-size: 1em;
+                margin-right: 15px;
+            }
+            .step-content h4 {
+                font-size: 1em;
+            }
+            .step-content p {
+                font-size: 0.9em;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="process-section">
+    <h2>How We Help You With Portfolio Management</h2>
+    <p>Our approach blends research, judgement and long-term discipline.</p>
+
+    <div class="process-step">
+        <div class="step-number">1</div>
+        <div class="step-content">
+            <h4>Understanding Your Complete Portfolio</h4>
+            <p>We begin with your goals, timelines, income pattern, responsibilities and risk comfort. Your portfolio should reflect your life, not the market mood.</p>
+        </div>
+    </div>
+
+    <div class="process-step">
+        <div class="step-number">2</div>
+        <div class="step-content">
+            <h4>Full Portfolio Audit &rarr; Consolidation &amp; Simplification</h4>
+            <p>We review everything you own &mdash; mutual funds, stocks, ESOPs, fixed income, EPF, NPS and past products &mdash; to identify duplication, gaps and inefficiencies. Then we simplify scattered accounts and remove unnecessary holdings so your portfolio becomes lighter and easier to manage.</p>
+        </div>
+    </div>
+
+    <div class="process-step">
+        <div class="step-number">3</div>
+        <div class="step-content">
+            <h4>Asset Allocation Design</h4>
+            <p>We create a clear structure that divides your money into safety, growth and long-term compounding. This is the foundation of professional portfolio management.</p>
+        </div>
+    </div>
+
+    <div class="process-step">
+        <div class="step-number">4</div>
+        <div class="step-content">
+            <h4>Integration of Mutual Funds and Stocks</h4>
+            <p>Your entire portfolio is built as one system &mdash; mutual funds complement equity holdings and stock exposure complements long-term goals. Nothing overlaps without intention.</p>
+        </div>
+    </div>
+
+    <div class="process-step">
+        <div class="step-number">5</div>
+        <div class="step-content">
+            <h4>Ongoing Oversight &amp; Rebalancing</h4>
+            <p>We monitor your portfolio through market cycles and rebalance when required to maintain stability, reduce emotional decisions, and keep you on track.</p>
+        </div>
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<footer class="moneyvesta-footer">
+    <div class="footer-top">
+        <div class="col company-info">
+            <p class="logo-text">MONYVESTA **WEALTH MANAGEMENT**</p>
+            <p>Company Name: **Moneyvesta Capital Services Private Limited**</p>
+            <p>SEBI Registered Investment Advisor Registration No: **INA000019407**</p>
+            <p>(Validity: Aug 24, 2023 - Perpetual)</p>
+            <p>Type of Registration: **Non-Individual**</p>
+            <p>Principal Officer: Manasvi Garg | Email id: manasvi.garg@moneyvesta.com</p>
+            <p>AMFI Registered Mutual Fund Distributor: ARN-269314</p>
+            <p>Government recognized Start-Up: DIPPI46090</p>
+            <p>CIN: U66190HR2023PTC110418</p>
+        </div>
+
+        <div class="col company-links">
+            <h3>Company</h3>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Products</a></li>
+                <li><a href="#">Why Us</a></li>
+                <li><a href="#">Blog</a></li>
+                <li><a href="#">Calculators</a></li>
+                <li><a href="#">Contact Us</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+            </ul>
+        </div>
+
+        <div class="col support-links">
+            <h3>Support</h3>
+            <ul>
+                <li><a href="#">Disclosure</a></li>
+                <li><a href="#">Investment Charter</a></li>
+                <li><a href="#">Investor Grievance</a></li>
+                <li><a href="#">Scores</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <div class="contact-us">
+            <h3>Please Reach Out to us at</h3>
+            <p>Moneyvesta Capital Services</p>
+            <p>514 B Unitech Arcadia, South City II, Gurgaon</p>
+            <p>+91-9958833813 • +91-9205533879</p>
+            <p class="email">contact@moneyvesta.com</p>
+        </div>
+        
+        <div class="social-apps">
+            <div class="app-links">
+                <img src="stock3.jpg" alt="Get it on Google Play" title="[Google Play Link]">
+                <img src="stock4.jpg" alt="Download on the App Store" title="[App Store Link]">
+            </div>
+            <div class="social-icons">
+                <a href="#" title="Facebook">f</a>
+                <a href="#" title="Instagram">in</a>
+                <a href="#" title="WhatsApp">wa</a>
+                <a href="#" title="YouTube">yt</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="scroll-top-button">^</div>
+</footer>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
